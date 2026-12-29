@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배 부피무게·박스 규격 계산기 — 세 변 합·과금무게·우체국 박스 | 스마트셀러 도구</title>
+<meta name="description" content="박스 가로·세로·높이(cm)와 실무게(kg)만 넣으면 세 변 합, 국내 택배 규격 구간, 부피무게(÷5000·÷6000), 적용 과금무게, 완충재 포함 권장 박스, 우체국 1~5호 박스 프리셋과 규격 메모 복사까지 3초에 정리하는 무료 택배 계산기입니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://windowwaterweb-oss.github.io/parcel-box-calc/">
+<meta name="theme-color" content="#0b1b3a">
+<meta property="og:site_name" content="스마트셀러 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://windowwaterweb-oss.github.io/parcel-box-calc/">
+<meta property="og:title" content="택배 부피무게·박스 규격 계산기 — 세 변 합·과금무게·우체국 박스">
+<meta property="og:description" content="가로·세로·높이·실무게만 넣으면 세 변 합·국내 규격 구간·부피무게(÷5000/÷6000)·과금무게·완충 포함 박스·규격 메모까지 바로. 우체국 1~5호 프리셋 — 무료">
+<meta property="og:image" content="https://windowwaterweb-oss.github.io/parcel-box-calc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="택배 부피무게·박스 규격 계산기 — 세 변 합·과금무게·우체국 박스">
+<meta name="twitter:description" content="세 변 합·국내 규격 구간·부피무게 ÷5000/÷6000·과금무게·완충 포함 권장 박스·규격 메모 복사 — 무료 택배 계산기">
+<meta name="twitter:image" content="https://windowwaterweb-oss.github.io/parcel-box-calc/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1b3a'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='%235ef2b0' font-family='sans-serif' font-weight='700'%3E%EB%B0%95%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "택배 부피무게·박스 규격 계산기 — 세 변 합·과금무게·우체국 박스",
+  "url": "https://windowwaterweb-oss.github.io/parcel-box-calc/",
+  "description": "박스 가로·세로·높이(cm)와 실무게(kg)를 넣으면 세 변 합(W+L+H), 국내 택배 규격 구간, 부피무게(÷5000 특송 표준·÷6000 항공화물), 적용 과금무게(Chargeable Weight), 완충재 포함 권장 박스, 우체국 1~5호 박스 프리셋과 규격 메모를 계산하는 무료 택배 계산기.",
+  "inLanguage": "ko-KR",
+  "isPartOf": {"@type": "WebSite", "name": "스마트셀러 도구", "url": "https://windowwaterweb-oss.github.io/smartseler-tools/"},
+  "about": {"@type": "Thing", "name": "택배 부피무게·박스 규격 계산"},
+  "publisher": {"@type": "Organization", "name": "스마트셀러 도구"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "택배 세 변 합(가로+세로+높이)은 어떻게 계산하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "가로(W) + 세로(L) + 높이(H)를 cm 단위로 더한 값입니다. 예를 들어 30×20×15cm 박스는 30+20+15=65cm입니다. 국내 택배사는 이 세 변 합과 실무게로 규격 구간(요금)을 나누는 경우가 많고, 한 변의 길이 제한(예: 우체국 소포 100cm 이내)을 따로 두기도 합니다. 구간과 요금은 택배사·계약마다 다르므로 접수 전 요금표에서 확인하세요."}
+    },
+    {
+      "@type": "Question",
+      "name": "부피무게 계산 공식 ÷5000과 ÷6000은 무엇이 다른가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "부피무게(kg) = 가로×세로×높이(cm) ÷ 5000(또는 6000)입니다. ÷5000은 DHL·FedEx·UPS 등 국제 특송에서 널리 쓰는 표준이고, ÷6000은 항공화물이나 일부 배대지·대행사에서 쓰는 기준이라 같은 박스도 부피무게가 약 17% 낮게 나옵니다. 예: 30×20×15cm = 9,000cm³ → ÷5000 1.8kg, ÷6000 1.5kg. 실제 적용 기준은 이용하는 운송사·요금표에서 확인하세요."}
+    },
+    {
+      "@type": "Question",
+      "name": "과금무게(Chargeable Weight)는 어떻게 정해지나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "실무게와 부피무게 중 큰 값이 과금무게입니다. 예를 들어 실무게 1.2kg, 부피무게 1.8kg이면 1.8kg으로 과금됩니다. 해외 특송은 보통 0.5kg 또는 1kg 단위로 올림 계산하고, 국내 택배는 대부분 실무게를 기준으로 하지만 일부 화물·특수 배송은 부피무게를 적용합니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "우체국 택배 상자 1호~5호 크기는 몇 cm인가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "우체국 소포상자 표기 규격은 1호 22×19×9cm(합 50cm), 2호 27×18×15cm(합 60cm), 3호 34×25×21cm(합 80cm), 4호 41×31×28cm(합 100cm), 5호 48×38×34cm(합 120cm)입니다. 2호와 3호 사이에는 2-1호 35×25×10cm(합 70cm)도 있습니다. 표기 치수는 내경·외경 구분이 없어 실제 안쪽 여유는 골판지 두께만큼 작을 수 있습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "택배 추가요금(부피무게·장척·이형)을 피하려면 어떻게 포장하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "① 박스에 여유 공간이 많이 남으면 부피무게가 실무게보다 커지니 물건 크기에 맞는 박스를 고르세요. ② 완충재는 2~4cm 정도만 넣고 빈 공간은 종이로 채워 박스가 눌리지 않게 하세요. ③ 한 변이 100cm를 넘거나 세 변 합이 160cm를 넘으면 장척·이형화물 추가요금이나 별도 견적이 붙을 수 있습니다. ④ 발송 전 실제 접수 기준(택배사 규격표)과 계약 요금표를 확인하세요."}
+    }
+  ]
+}
+</script>
+<style>
+  :root { --navy:#0b1b3a; --navy2:#123263; --mint:#5ef2b0; --mint-dark:#0e8f60; --ink:#17223a; --muted:#5c6b84; --line:#dfe7f3; --bg:#f4f7fc; --amber:#b36b00; --red:#a32a15; --blue:#2f6fd0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif; color: var(--ink); background: #fff; line-height: 1.55; word-break: keep-all; }
+  a { color: #113a7c; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0d4360 100%); color: #fff; padding: 30px 0 40px; }
+  .badge { display: inline-block; font-size: 12.5px; color: #cfe0ff; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); border-radius: 99px; padding: 5px 13px; }
+  h1 { margin-top: 14px; font-size: clamp(24px, 5.2vw, 40px); line-height: 1.22; letter-spacing: -1px; }
+  h1 em { font-style: normal; color: var(--mint); }
+  .sub { margin-top: 12px; font-size: clamp(14.5px, 1.8vw, 17px); color: #c9d8f2; max-width: 720px; }
+  .hero-notes { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 12.5px; color: #0b1b3a; background: var(--mint); border-radius: 99px; padding: 5px 11px; font-weight: 700; }
+  main { padding: 20px 0 56px; background: var(--bg); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; margin-top: 16px; box-shadow: 0 4px 18px rgba(16,38,77,.05); }
+  .card h2 { font-size: 19px; letter-spacing: -.4px; color: #10264d; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: #10264d; color: var(--mint); font-size: 14px; font-weight: 800; flex: none; }
+  .card .lead { margin-top: 4px; color: var(--muted); font-size: 13.5px; }
+  .step { margin-top: 18px; }
+  .step:first-of-type { margin-top: 4px; }
+  .step-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .step-title b { font-size: 15.5px; color: #10264d; }
+  .step-title span { font-size: 12.5px; color: var(--muted); }
+
+  .presets { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 760px) { .presets { grid-template-columns: repeat(2, 1fr); } }
+  .preset { border: 1.5px solid #cbd7ea; background: #fbfcff; border-radius: 12px; padding: 9px 10px; cursor: pointer; text-align: left; color: #1b2c49; font-family: inherit; transition: border-color .12s, background .12s; }
+  .preset:hover { border-color: #7ea2dd; }
+  .preset .pn { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.2px; }
+  .preset .ps { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .preset.active { border-color: var(--mint-dark); background: #e9fbf2; box-shadow: inset 0 0 0 1px var(--mint-dark); }
+  .preset.active .pn { color: #0b6e4a; }
+
+  .inputs { margin-top: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 760px) { .inputs { grid-template-columns: repeat(2, 1fr); } .inputs .f-wide { grid-column: span 2; } }
+  label.f { display: block; font-size: 12.5px; color: #2c3b56; font-weight: 700; }
+  label.f span { display: block; font-weight: 400; color: #7a89a1; font-size: 11px; margin-bottom: 2px; }
+  input[type=number] { width: 100%; margin-top: 4px; padding: 10px 10px; font-size: 17px; border: 1.5px solid #cbd7ea; border-radius: 10px; background: #fbfcff; color: #10264d; font-weight: 700; font-family: inherit; }
+  input[type=number]:focus { outline: none; border-color: var(--mint-dark); background: #fff; }
+
+  .toggles { margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .togglegroup { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tlab { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-right: 2px; }
+  .tbtn { border: 1.4px solid #cbd7ea; background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; color: #2c3b56; cursor: pointer; font-family: inherit; }
+  .tbtn.active { background: #10264d; color: var(--mint); border-color: #10264d; }
+
+  .stage { margin-top: 16px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+  .preview { border: 1px solid var(--line); border-radius: 14px; background: #f8fafe; padding: 8px; }
+  .preview svg { display: block; width: 100%; height: clamp(190px, 32vh, 310px); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: #4a5a72; padding: 4px 4px 2px; }
+  .lg { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 18px; height: 0; border-top: 2.5px solid; display: inline-block; }
+  .sw.dash { border-top-style: dashed; }
+  .sw.navy { border-color: #10264d; } .sw.green { border-color: #0a9a63; }
+
+  .result { background: linear-gradient(150deg, #10264d, #173f7a); border-radius: 16px; padding: 14px 16px 12px; color: #fff; }
+  .result .rhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 6px; }
+  .result .rhead b { font-size: 13px; color: #cfe0ff; font-weight: 700; }
+  .modepill { display: inline-block; font-size: 11.5px; font-weight: 800; color: #0b1b3a; background: var(--mint); border-radius: 99px; padding: 3px 10px; }
+  .result .rrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 9px; margin: 0 -8px; }
+  .result .rrow:last-of-type { border-bottom: none; }
+  .result .rrow.hi { background: rgba(94,242,176,.15); border: 1px solid rgba(94,242,176,.42); margin: 4px -8px; }
+  .result .rlab { font-size: 12.5px; color: #c9d8f2; }
+  .result .rlab small { display: block; font-size: 11px; color: #9fb6da; }
+  .result .rval { text-align: right; flex: none; max-width: 62%; }
+  .result .rval b { display: block; font-size: 17px; color: #fff; letter-spacing: -.2px; white-space: nowrap; }
+  .result .rval b.big { font-size: 23px; color: var(--mint); font-weight: 800; }
+  .result .rval b#oTotal { white-space: normal; font-size: 14px; line-height: 1.35; }
+  .result .rval span { display: block; font-size: 11.5px; color: #9fb6da; margin-top: 1px; line-height: 1.4; }
+  .result .fine { margin-top: 8px; font-size: 11.5px; color: #9fb6da; line-height: 1.5; }
+
+  .warns { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .warn { border-radius: 11px; padding: 9px 12px; font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .warn.w-ok { background: #dff8ea; color: #0b6e4a; }
+  .warn.w-amber { background: #fff4d9; color: var(--amber); }
+  .warn.w-red { background: #ffe4de; color: var(--red); }
+  .warn.w-info { background: #eaf2ff; color: #24406e; font-weight: 600; }
+
+  .copybar { margin-top: 14px; display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .copybtn { flex: 1 1 260px; border: 0; background: var(--mint); color: #0b1b3a; font-family: inherit; font-weight: 800; font-size: 16px; border-radius: 13px; padding: 14px 16px; cursor: pointer; border: 1.5px solid var(--mint-dark); }
+  .copybtn:hover { filter: brightness(0.97); }
+  .copybtn:active { transform: translateY(1px); }
+  details.memo { flex: 1 1 220px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcff; padding: 0 12px; }
+  details.memo summary { cursor: pointer; padding: 13px 0; font-size: 13px; font-weight: 700; color: #2c3b56; }
+  details.memo pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; color: #26354f; padding: 0 0 12px; margin: 0; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: #10264d; color: #fff; border-radius: 99px; padding: 11px 18px; font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(11,27,58,.28); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 60; max-width: calc(100vw - 32px); text-align: center; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.err { background: var(--red); }
+
+  .cta-box { border: 2px solid #10264d; background: linear-gradient(160deg, #fff 0%, #eef6ff 100%); }
+  .cta-kicker { font-size: 12px; font-weight: 800; color: var(--mint-dark); letter-spacing: .02em; }
+  .cta-box h3 { margin-top: 4px; font-size: clamp(18px, 3vw, 23px); line-height: 1.3; color: #10264d; letter-spacing: -.5px; }
+  .offers { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .offers { grid-template-columns: 1fr; } }
+  .offer { background: #fff; border: 1px solid #cfddf5; border-radius: 14px; padding: 14px 15px; display: flex; flex-direction: column; gap: 7px; }
+  .offer .otop { font-size: 11.5px; font-weight: 800; color: #0b6e4a; letter-spacing: .02em; }
+  .offer h4 { font-size: 15.5px; color: #10264d; letter-spacing: -.3px; line-height: 1.35; }
+  .offer p { font-size: 12.5px; color: #42516b; line-height: 1.5; }
+  .offer .price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+  .offer .price s { font-size: 12px; color: #8996ab; }
+  .offer .price b { font-size: 20px; font-weight: 800; color: #0b6e4a; letter-spacing: -.3px; }
+  .offer .price span { font-size: 11.5px; color: #55647d; }
+  .offer .obtn { display: block; margin-top: auto; text-align: center; text-decoration: none; background: #10264d; color: #fff; font-weight: 800; font-size: 14px; padding: 11px 12px; border-radius: 11px; }
+  .offer .obtn:hover { background: #173f7a; }
+  .offer .obtn.ghost { background: #fff; color: #10264d; border: 1.5px solid #10264d; }
+  .offer .obtn.ghost:hover { background: #eef6ff; }
+  .cta-fine { margin-top: 10px; font-size: 11.5px; color: #62718a; }
+
+  .embed-code { margin-top: 8px; display: block; width: 100%; background: #0f1f3d; color: #cfe0ff; border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .embedbox { margin-top: 12px; border: 1px solid #e3ebf6; border-radius: 12px; background: #fbfdff; padding: 10px 12px; }
+  .embedhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .embedhead b { font-size: 13px; color: #10264d; }
+  .embedcopy { border: 1.5px solid var(--mint-dark); background: var(--mint); color: #0b1b3a; font-weight: 800; font-size: 12.5px; border-radius: 99px; padding: 7px 13px; cursor: pointer; font-family: inherit; }
+  .embedcopy:hover { filter: brightness(.97); }
+
+  .faq-item { border-top: 1px solid #e6edf7; padding: 12px 0; }
+  .faq-item:first-of-type { border-top: 0; margin-top: 4px; }
+  .faq-item h3 { font-size: 15px; color: #10264d; letter-spacing: -.2px; }
+  .faq-item h3:before { content: "Q. "; color: var(--mint-dark); }
+  .faq-item p { margin-top: 5px; font-size: 13.5px; color: #3b4a63; line-height: 1.62; }
+  .tips { margin-top: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 640px) { .tips { grid-template-columns: 1fr; } }
+  .tip { background: #f7f9fd; border: 1px solid #e3ebf6; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #33425c; line-height: 1.5; }
+  .tip b { color: #10264d; }
+  footer { background: #0b1b3a; color: #9fb6da; padding: 22px 0 32px; font-size: 12.5px; line-height: 1.7; }
+  footer b { color: #fff; }
+  footer a { color: #cfe0ff; }
+  #powered { display: none; text-align: center; padding: 10px 0 4px; font-size: 11.5px; color: #7a89a1; }
+  #powered a { color: #33425c; font-weight: 700; }
+  body.embed header.hero, body.embed footer, body.embed #faq, body.embed #embed, body.embed #pro, body.embed #spec, body.embed #tips, body.embed #guide { display: none; }
+  body.embed #powered { display: block; }
+  body.embed main { padding-top: 10px; }
+  body.embed .card { margin-top: 0; }
+
+  .tablewrap { overflow-x: auto; margin-top: 10px; }
+  table.spec { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.spec th, table.spec td { border-bottom: 1px solid #e6edf7; padding: 8px 8px; text-align: left; vertical-align: top; line-height: 1.5; overflow-wrap: anywhere; }
+  table.spec th { background: #f4f8ff; color: #10264d; font-weight: 800; white-space: nowrap; }
+  table.spec thead th { background: #10264d; color: #fff; }
+  table.spec td b { color: #10264d; }
+  table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: 0; }
+  @media (max-width: 640px) { table.spec { min-width: 560px; } }
+  .spec-title { margin-top: 16px; font-size: 15px; color: #10264d; letter-spacing: -.2px; }
+  .spec-title:first-of-type { margin-top: 8px; }
+  .mininote { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  .footlinks a { margin-right: 10px; }
+  .guidegrid { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 760px) { .guidegrid { grid-template-columns: 1fr; } }
+  .gcard { display: block; text-decoration: none; border: 1px solid #d8e3f3; background: #fbfdff; border-radius: 12px; padding: 10px 12px; color: #1b2c49; }
+  .gcard:hover { border-color: #7ea2dd; background: #f4f9ff; }
+  .gcard b { display: block; font-size: 14px; color: #10264d; }
+  .gcard span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">무료 택배·물류 도구 · 설치 없이 브라우저에서 바로</span>
+    <h1>택배 <em>부피무게·박스 규격</em> 계산기</h1>
+    <p class="sub">가로·세로·높이(cm)와 실무게(kg)만 넣으면 세 변 합, 국내 택배 규격 구간, 부피무게(÷5000·÷6000), 적용 과금무게, 완충재 포함 권장 박스, 규격 메모까지 3초에 정리돼요. 입력한 값은 서버로 보내지 않고 이 기기에서만 계산합니다.</p>
+    <div class="hero-notes">
+      <span class="pill">세 변 합·규격 구간 판정</span>
+      <span class="pill">부피무게 ÷5000·÷6000</span>
+      <span class="pill">우체국 1~5호 프리셋</span>
+      <span class="pill">규격 메모 원클릭 복사</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" id="calc">
+      <h2><span class="num">1</span> 택배 박스·부피무게 계산기</h2>
+      <p class="lead">박스 프리셋을 고르거나 치수를 직접 넣어 보세요. 국내/해외와 완충 여유를 바꾸면 아래 결과가 바로 바뀝니다.</p>
+
+      <div class="step">
+        <div class="step-title"><b>자주 쓰는 박스 프리셋</b><span>우체국 1~5호 · 스마트스토어 단골 소형·의류·신발 박스 참고 치수</span></div>
+        <div class="presets" id="presets" role="group" aria-label="택배 박스 프리셋"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-title"><b>박스 치수 · 무게 · 수량</b><span>단위 cm / kg · 직접 입력하면 프리셋이 ‘직접 입력’으로 바뀝니다</span></div>
+        <div class="inputs">
+          <div class="field"><label class="f" for="inW"><span>가로</span>W (cm)</label><input id="inW" type="number" inputmode="decimal" min="0.1" step="0.1" value="27" aria-label="가로 cm"></div>
+          <div class="field"><label class="f" for="inL"><span>세로</span>L (cm)</label><input id="inL" type="number" inputmode="decimal" min="0.1" step="0.1" value="18" aria-label="세로 cm"></div>
+          <div class="field"><label class="f" for="inH"><span>높이</span>H (cm)</label><input id="inH" type="number" inputmode="decimal" min="0.1" step="0.1" value="15" aria-label="높이 cm"></div>
+          <div class="field"><label class="f" for="inWt"><span>1박스 기준</span>실무게 (kg)</label><input id="inWt" type="number" inputmode="decimal" min="0.01" step="0.01" value="1.2" aria-label="실무게 kg"></div>
+          <div class="field f-wide"><label class="f" for="inQty"><span>같은 박스 개수</span>수량 (개)</label><input id="inQty" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="수량 개"></div>
+        </div>
+        <div class="toggles">
+          <div class="togglegroup" id="modeGroup" role="group" aria-label="국내/해외 구분">
+            <span class="tlab">발송 구분</span>
+            <button type="button" class="tbtn active" data-mode="domestic">국내 택배</button>
+            <button type="button" class="tbtn" data-mode="overseas">해외·특송</button>
+          </div>
+          <div class="togglegroup" id="padGroup" role="group" aria-label="완충 여유">
+            <span class="tlab">완충 여유 (각 변)</span>
+            <button type="button" class="tbtn" data-pad="0">없음</button>
+            <button type="button" class="tbtn active" data-pad="2">+2cm</button>
+            <button type="button" class="tbtn" data-pad="4">+4cm</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="preview">
+          <svg id="preview" role="img" aria-label="박스 치수 미리보기" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            <span class="lg"><span class="sw navy"></span>입력한 박스 치수</span>
+            <span class="lg"><span class="sw green dash"></span>완충 여유 포함 권장 박스</span>
+          </div>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <div class="rhead"><b>계산 결과</b><span class="modepill" id="modePill">국내 택배</span></div>
+          <div class="rrow" id="row-sum">
+            <div class="rlab">세 변 합 (W+L+H)<small id="oSumSub">—</small></div>
+            <div class="rval"><b class="big" id="oSum">—</b></div>
+          </div>
+          <div class="rrow" id="row-tier">
+            <div class="rlab">국내 택배 규격 구간<small id="oTierSub">일반 참고 구간 · 택배사별 상이</small></div>
+            <div class="rval"><b id="oTier">—</b></div>
+          </div>
+          <div class="rrow" id="row-weight">
+            <div class="rlab">실무게 (1박스)<small id="oWeightSub">—</small></div>
+            <div class="rval"><b id="oWeight">—</b></div>
+          </div>
+          <div class="rrow" id="row-vol5000">
+            <div class="rlab">부피무게 ÷5000<small>DHL·FedEx·UPS 등 특송 표준</small></div>
+            <div class="rval"><b id="oVol5000">—</b></div>
+          </div>
+          <div class="rrow" id="row-vol6000">
+            <div class="rlab">부피무게 ÷6000<small>항공화물·일부 배대지 기준</small></div>
+            <div class="rval"><b id="oVol6000">—</b></div>
+          </div>
+          <div class="rrow" id="row-charge">
+            <div class="rlab">적용 과금무게 (1박스)<small id="oChargeSub">—</small></div>
+            <div class="rval"><b class="big" id="oCharge">—</b></div>
+          </div>
+          <div class="rrow" id="row-padded">
+            <div class="rlab">완충 포함 권장 박스<small id="oPaddedSub">—</small></div>
+            <div class="rval"><b id="oPadded">—</b></div>
+          </div>
+          <div class="rrow" id="row-total">
+            <div class="rlab">수량 합계<small id="oTotalSub">—</small></div>
+            <div class="rval"><b id="oTotal">—</b></div>
+          </div>
+          <div class="fine">※ 국내 규격 구간·부피무게 기준은 일반적인 참고값이에요. 실제 요금·적용 기준은 택배사·운송사·계약에 따라 달라요.</div>
+        </div>
+      </div>
+
+      <div class="warns" id="warns" aria-live="polite"></div>
+
+      <div class="copybar">
+        <button class="copybtn" id="copyBtn" type="button">📋 택배 규격 메모 복사</button>
+        <details class="memo">
+          <summary>규격 메모 미리보기</summary>
+          <pre id="memoPreview"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="card cta-box" id="pro">
+      <div class="cta-kicker">스마트셀러 도구 · 정산·마진 점검</div>
+      <h3>택배비·수수료까지 합쳐서 남는 돈을 정리하고 싶다면</h3>
+      <p class="lead">이 계산기는 무료예요. 판매·정산·부가세까지 한 번에 점검하고 싶은 분을 위해 만든 유료 자료 두 가지입니다.</p>
+      <div class="offers">
+        <div class="offer">
+          <div class="otop">PDF 2쪽 · 결제 즉시 자동 발송</div>
+          <h4>스마트스토어 정산·마진 누락 1장 체크리스트 (2026 연말·부가세 대비)</h4>
+          <p>수수료·배송비·쿠폰·적립금, 어디서 새는지 12항목 누락 점검표 + 마진율 계산 공식 3줄 + 2027년 1월 부가세 신고 전 챙길 자료 8가지.</p>
+          <div class="price"><s>정가 4,900원</s><b>1,900원</b><span>~2027-01-10 · 부가세 포함</span></div>
+          <a class="obtn ghost" id="ctaChecklist" href="https://www.latpeed.com/products/gAXtI?utm_source=parcel_box_calc&amp;utm_medium=cta&amp;utm_campaign=backlog4" target="_blank" rel="noopener">1,900원 체크리스트 보기 →</a>
+        </div>
+        <div class="offer">
+          <div class="otop">엑셀(.xlsx) · 시트 7개 · 수식 338개</div>
+          <h4>스마트스토어 마진·정산 누락·부가세 자동 점검 엑셀</h4>
+          <p>상품 마진표 · 주문별 정산 점검 · 부가세 월 결산 · 오류·누락 점검 11항목 · 요약 대시보드. 상품 12개·주문 22건·월 6개월 기본 범위.</p>
+          <div class="price"><s>정가 29,000원</s><b>14,000원</b><span>~2027-01-10 · 부가세 포함</span></div>
+          <a class="obtn" id="ctaPro" href="https://www.latpeed.com/products/bOVSX?utm_source=parcel_box_calc&amp;utm_medium=cta_pro&amp;utm_campaign=backlog4" target="_blank" rel="noopener">14,000원 자동 마진 계산기 보기 →</a>
+        </div>
+      </div>
+      <p class="cta-fine">일반 실무 참고용 자료이며 세무 자문·신고 대행이 아닙니다. 결제 후 래피드에서 파일이 자동 발송됩니다.</p>
+    </section>
+
+    <section class="card" id="spec">
+      <h2><span class="num">2</span> 택배 규격 요약표</h2>
+      <h3 class="spec-title">일반 택배 규격 구간 (참고 예시)</h3>
+      <div class="tablewrap">
+        <table class="spec">
+          <thead><tr><th>구간</th><th>세 변 합 (W+L+H)</th><th>실무게</th><th>참고</th></tr></thead>
+          <tbody>
+            <tr><th>초소형</th><td>80cm 이하</td><td>2kg 이하</td><td>가장 작은 규격 구간 · 대부분 기본 요금</td></tr>
+            <tr><th>소형</th><td>100cm 이하</td><td>5kg 이하</td><td>우체국 소포 ‘소형’은 80cm·5kg 기준 등 택배사별 차이</td></tr>
+            <tr><th>중형</th><td>120cm 이하</td><td>10kg 이하</td><td>우체국 3~5호·일반 중형 박스</td></tr>
+            <tr><th>대형</th><td>140cm 이하</td><td>15kg 이하</td><td>한 변 100cm 초과 시 장척 추가요금 가능</td></tr>
+            <tr><th>특대형</th><td>160cm 이하</td><td>20kg 이하</td><td>우체국 소포 최대 160cm·30kg</td></tr>
+            <tr><th>초과·이형</th><td>160cm 초과</td><td>20kg 초과</td><td>택배사별 추가요금·별도 화물 견적 대상</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mininote">※ 위 구간은 일반적인 참고 예시이며 법정 기준이 아닙니다. 택배사·계약에 따라 구간과 요금이 다릅니다. 예: 우체국 소포는 소형 80cm·5kg / 중형 100cm·10kg / 대형 120cm·20kg / 극대형 160cm·30kg, 한 변 100cm 이내, 최소 세 변 합 35cm 이상.</p>
+
+      <h3 class="spec-title">우체국 택배 상자 1호~5호 규격 (표기 치수)</h3>
+      <div class="tablewrap">
+        <table class="spec">
+          <thead><tr><th>호수</th><th>규격 (cm)</th><th>세 변 합</th><th>부피무게 ÷5000</th><th>부피무게 ÷6000</th></tr></thead>
+          <tbody>
+            <tr><th>1호</th><td>22 × 19 × 9</td><td>50cm</td><td>0.75kg</td><td>0.63kg</td></tr>
+            <tr><th>2호</th><td>27 × 18 × 15</td><td>60cm</td><td>1.46kg</td><td>1.22kg</td></tr>
+            <tr><th>2-1호</th><td>35 × 25 × 10</td><td>70cm</td><td>1.75kg</td><td>1.46kg</td></tr>
+            <tr><th>3호</th><td>34 × 25 × 21</td><td>80cm</td><td>3.57kg</td><td>2.98kg</td></tr>
+            <tr><th>4호</th><td>41 × 31 × 28</td><td>100cm</td><td>7.12kg</td><td>5.93kg</td></tr>
+            <tr><th>5호</th><td>48 × 38 × 34</td><td>120cm</td><td>12.4kg</td><td>10.34kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mininote">※ 우정사업본부 공지의 표기 규격 기준입니다. 내경·외경 구분이 없어 실제 안쪽 여유는 골판지 두께만큼 작을 수 있습니다. 창구 판매 호수·가격은 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="card" id="embed">
+      <h2><span class="num">3</span> 이 계산기 무료로 퍼가기 (블로그·노션·홈페이지)</h2>
+      <p class="lead">블로그·쇼핑몰·노션·교육 사이트에 이 계산기를 그대로 붙여 쓸 수 있어요. 아래 코드를 복사해 HTML 블록에 넣으면 끝입니다. (무료)</p>
+      <div class="embedbox">
+        <div class="embedhead"><b>택배 부피무게·박스 규격 계산기 위젯</b><button type="button" class="embedcopy" data-copy-target="embedCode">📋 임베드 코드 복사</button></div>
+        <code class="embed-code" id="embedCode">&lt;iframe src="https://windowwaterweb-oss.github.io/parcel-box-calc/?embed=1" width="100%" height="760" style="border:1px solid #dfe7f3;border-radius:14px;max-width:980px" loading="lazy" title="택배 부피무게·박스 규격 계산기"&gt;&lt;/iframe&gt;</code>
+      </div>
+      <p class="mininote">?embed=1 로 열면 상단 소개·하단 안내를 숨긴 컴팩트 화면으로 뜨고, 맨 아래에 작은 "Powered by WindowWaterWeb" 출처 링크가 붙습니다.</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2><span class="num">4</span> 자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <h3>택배 세 변 합(가로+세로+높이)은 어떻게 계산하나요?</h3>
+        <p>가로(W) + 세로(L) + 높이(H)를 cm 단위로 더한 값입니다. 예를 들어 30×20×15cm 박스는 30+20+15=65cm입니다. 국내 택배사는 이 세 변 합과 실무게로 규격 구간(요금)을 나누는 경우가 많고, 한 변의 길이 제한(예: 우체국 소포 100cm 이내)을 따로 두기도 합니다. 구간과 요금은 택배사·계약마다 다르므로 접수 전 요금표에서 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3>부피무게 계산 공식 ÷5000과 ÷6000은 무엇이 다른가요?</h3>
+        <p>부피무게(kg) = 가로×세로×높이(cm) ÷ 5000(또는 6000)입니다. ÷5000은 DHL·FedEx·UPS 등 국제 특송에서 널리 쓰는 표준이고, ÷6000은 항공화물이나 일부 배대지·대행사에서 쓰는 기준이라 같은 박스도 부피무게가 약 17% 낮게 나옵니다. 예: 30×20×15cm = 9,000cm³ → ÷5000 1.8kg, ÷6000 1.5kg. 실제 적용 기준은 이용하는 운송사·요금표에서 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3>과금무게(Chargeable Weight)는 어떻게 정해지나요?</h3>
+        <p>실무게와 부피무게 중 큰 값이 과금무게입니다. 예를 들어 실무게 1.2kg, 부피무게 1.8kg이면 1.8kg으로 과금됩니다. 해외 특송은 보통 0.5kg 또는 1kg 단위로 올림 계산하고, 국내 택배는 대부분 실무게를 기준으로 하지만 일부 화물·특수 배송은 부피무게를 적용합니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>우체국 택배 상자 1호~5호 크기는 몇 cm인가요?</h3>
+        <p>우체국 소포상자 표기 규격은 1호 22×19×9cm(합 50cm), 2호 27×18×15cm(합 60cm), 3호 34×25×21cm(합 80cm), 4호 41×31×28cm(합 100cm), 5호 48×38×34cm(합 120cm)입니다. 2호와 3호 사이에는 2-1호 35×25×10cm(합 70cm)도 있습니다. 표기 치수는 내경·외경 구분이 없어 실제 안쪽 여유는 골판지 두께만큼 작을 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>택배 추가요금(부피무게·장척·이형)을 피하려면 어떻게 포장하나요?</h3>
+        <p>① 박스에 여유 공간이 많이 남으면 부피무게가 실무게보다 커지니 물건 크기에 맞는 박스를 고르세요. ② 완충재는 2~4cm 정도만 넣고 빈 공간은 종이로 채워 박스가 눌리지 않게 하세요. ③ 한 변이 100cm를 넘거나 세 변 합이 160cm를 넘으면 장척·이형화물 추가요금이나 별도 견적이 붙을 수 있습니다. ④ 발송 전 실제 접수 기준(택배사 규격표)과 계약 요금표를 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="card" id="tips">
+      <h2><span class="num">5</span> 발송 전 30초 포장 팁</h2>
+      <div class="tips">
+        <div class="tip"><b>물건보다 2~4cm 큰 박스.</b> 빈 공간이 많으면 부피무게가 실무게를 넘어 과금무게가 커집니다. 위 ‘완충 여유’ 토글로 권장 박스 치수를 확인하세요.</div>
+        <div class="tip"><b>세 변 합과 한 변 길이를 함께.</b> 세 변 합이 같아도 한 변이 100cm를 넘으면 장척 추가요금·접수 거부 대상이 될 수 있어요.</div>
+        <div class="tip"><b>국내는 실무게, 해외는 큰 값.</b> 해외·특송은 실무게와 부피무게 중 큰 값으로 과금합니다. ÷5000인지 ÷6000인지 먼저 확인하세요.</div>
+        <div class="tip"><b>여유 공간은 종이 완충재로.</b> 에어캡·종이로 흔들림 없이 채우고, 무거운 물건은 바닥면을 넓게 깔아 테이프로 H자 고정하세요.</div>
+        <div class="tip"><b>발송 전 메모 복사.</b> ‘택배 규격 메모 복사’로 치수·세 변 합·과금무게를 복사해 두면 발송 대행·물류 상담 때 바로 전달할 수 있어요.</div>
+      </div>
+    </section>
+
+    <section class="card" id="guide">
+      <h2>다른 무료 도구</h2>
+      <p class="lead">스마트셀러 도구의 다른 무료 계산기도 함께 써 보세요.</p>
+      <div class="guidegrid">
+        <a class="gcard" href="https://windowwaterweb-oss.github.io/print-dpi-calc/"><b>인쇄·현수막 DPI·재단선 계산기</b><span>명함·전단지·포스터·X배너·현수막·패키지 전개도 픽셀과 도련·안전 영역</span></a>
+        <a class="gcard" href="https://windowwaterweb-oss.github.io/smartseler-tools/"><b>스마트스토어 마진·정산 계산기</b><span>판매가·원가·수수료·배송비로 순이익·마진율·손익분기 판매가</span></a>
+        <a class="gcard" href="https://windowwaterweb-oss.github.io/yearend-tax-calc/"><b>2026 귀속 연말정산 간이 계산기</b><span>고향사랑기부금 세액공제·보육수당 비과세·자녀세액공제 체크</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>스마트셀러 도구</b> · 무료 택배·물류 도구 (택배 부피무게·박스 규격 계산기)</p>
+    <p>이 페이지는 참고용 계산 도구입니다. 택배 규격 구간·요금·부피무게 적용 기준은 택배사·운송사·계약마다 다르므로, 발송 전에 해당 택배사의 규격표와 요금표를 먼저 확인하세요. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+    <p class="footlinks"><b>다른 무료 도구:</b> <a href="https://windowwaterweb-oss.github.io/smartseler-tools/">스마트스토어 마진·정산 계산기</a> · <a href="https://windowwaterweb-oss.github.io/print-dpi-calc/">인쇄·현수막 DPI·재단선(도련) 계산기</a> · <a href="https://windowwaterweb-oss.github.io/yearend-tax-calc/">2026 연말정산 간이 계산기</a></p>
+    <p><a href="https://windowwaterweb-oss.github.io/parcel-box-calc/">windowwaterweb-oss.github.io/parcel-box-calc</a> · © 2026 스마트셀러 도구</p>
+  </div>
+</footer>
+<div id="powered">Powered by <a href="https://windowwaterweb-oss.github.io/parcel-box-calc/" target="_blank" rel="noopener">WindowWaterWeb</a> · 무료 택배 부피무게·박스 규격 계산기</div>
+<div id="toast" role="status" aria-live="assertive"></div>
+
+<script>
+(function () {
+  "use strict";
+  var PRESETS = [
+    { id: "post1", name: "우체국 1호", sub: "22×19×9 · 합 50", w: 22, l: 19, h: 9 },
+    { id: "post2", name: "우체국 2호", sub: "27×18×15 · 합 60", w: 27, l: 18, h: 15 },
+    { id: "post3", name: "우체국 3호", sub: "34×25×21 · 합 80", w: 34, l: 25, h: 21 },
+    { id: "post4", name: "우체국 4호", sub: "41×31×28 · 합 100", w: 41, l: 31, h: 28 },
+    { id: "post5", name: "우체국 5호", sub: "48×38×34 · 합 120", w: 48, l: 38, h: 34 },
+    { id: "small", name: "소형 잡화", sub: "20×15×10 · 합 45", w: 20, l: 15, h: 10 },
+    { id: "cloth", name: "의류 박스", sub: "32×24×8 · 합 64", w: 32, l: 24, h: 8 },
+    { id: "shoes", name: "신발 박스", sub: "34×25×13 · 합 72", w: 34, l: 25, h: 13 }
+  ];
+  var TIERS = [
+    { id: "xs", name: "초소형", sum: 80, kg: 2, note: "≤80cm · 2kg 이하" },
+    { id: "s", name: "소형", sum: 100, kg: 5, note: "≤100cm · 5kg 이하" },
+    { id: "m", name: "중형", sum: 120, kg: 10, note: "≤120cm · 10kg 이하" },
+    { id: "l", name: "대형", sum: 140, kg: 15, note: "≤140cm · 15kg 이하" },
+    { id: "xl", name: "특대형", sum: 160, kg: 20, note: "≤160cm · 20kg 이하" }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { preset: "post2", mode: "domestic", pad: 2 };
+
+  function n(v) { var x = parseFloat(String(v).replace(/,/g, "")); return isFinite(x) ? x : NaN; }
+  function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+  function r1(x) { return Math.round((x + 1e-9) * 10) / 10; }
+  function num(x) { var v = r1(x); return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1); }
+  function kg(x) {
+    var v = r2(x);
+    if (Math.abs(v - r1(v)) < 1e-9) return String(r1(v));
+    return v.toFixed(2);
+  }
+
+  function getTier(sum, weight) {
+    for (var i = 0; i < TIERS.length; i++) {
+      if (sum <= TIERS[i].sum + 1e-9 && weight <= TIERS[i].kg + 1e-9) return { tier: TIERS[i], over: false };
+    }
+    return { tier: null, over: true };
+  }
+
+  function readState() {
+    var W = n($("inW").value), L = n($("inL").value), H = n($("inH").value), wt = n($("inWt").value), qty = n($("inQty").value);
+    if (!(W > 0)) W = NaN;
+    if (!(L > 0)) L = NaN;
+    if (!(H > 0)) H = NaN;
+    if (!(wt > 0)) wt = NaN;
+    if (!(qty >= 1)) qty = 1;
+    qty = Math.round(qty);
+    return { W: W, L: L, H: H, wt: wt, qty: qty, pad: state.pad, mode: state.mode, preset: state.preset };
+  }
+
+  function buildPresets() {
+    var box = $("presets");
+    box.innerHTML = "";
+    PRESETS.forEach(function (p) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "preset";
+      btn.dataset.id = p.id;
+      btn.innerHTML = '<span class="pn">' + p.name + '</span><span class="ps">' + p.sub + '</span>';
+      btn.addEventListener("click", function () { applyPreset(p.id); });
+      box.appendChild(btn);
+    });
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "preset"; c.dataset.id = "custom";
+    c.innerHTML = '<span class="pn">직접 입력</span><span class="ps">내 치수로 계산</span>';
+    c.addEventListener("click", function () {
+      state.preset = "custom"; markPreset(); update();
+      $("inW").focus();
+    });
+    box.appendChild(c);
+  }
+  function markPreset() {
+    var els = document.querySelectorAll(".preset");
+    for (var i = 0; i < els.length; i++) els[i].classList.toggle("active", els[i].dataset.id === state.preset);
+  }
+  function applyPreset(id) {
+    var p = null;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) p = PRESETS[i];
+    if (!p) return;
+    state.preset = id;
+    $("inW").value = p.w; $("inL").value = p.l; $("inH").value = p.h;
+    markPreset(); update();
+  }
+  function presetName() {
+    if (state.preset === "custom") return "직접 입력";
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === state.preset) return PRESETS[i].name;
+    return "직접 입력";
+  }
+
+  /* ── 박스 미리보기 SVG ── */
+  function drawPreview(s) {
+    var svg = $("preview");
+    var W = s.W, L = s.L, H = s.H, p = s.pad;
+    var DX = 0.5, DY = 0.42;
+    var vx = L * DX, vy = -L * DY;
+    var span = Math.max(W + vx, H - vy);
+    var pad0 = span * 0.26;
+    var fs = span * 0.045;
+    var xmin = -pad0, xmax = W + vx + pad0, ymin = vy - pad0, ymax = H + pad0;
+    svg.setAttribute("viewBox", xmin + " " + ymin + " " + (xmax - xmin) + " " + (ymax - ymin));
+    var lw = span * 0.006;
+    var parts = [];
+
+    function face(w, l, h, ox, oy) {
+      var vX = l * DX, vY = -l * DY;
+      var A = [ox, oy], B = [ox + w, oy], C = [ox + w, oy + h], D = [ox, oy + h];
+      var E = [ox + vX, oy + vY], F = [ox + w + vX, oy + vY], G = [ox + w + vX, oy + h + vY];
+      return { A: A, B: B, C: C, D: D, E: E, F: F, G: G };
+    }
+
+    // 완충 여유 포함 권장 박스 (뒤에 점선 실루엣)
+    if (p > 0) {
+      var w2 = W + p, l2 = L + p, h2 = H + p, o2 = -p / 2;
+      var q = face(w2, l2, h2, o2, o2);
+      var sil = [q.A, q.B, q.F, q.G, q.C, q.D].map(function (pt) { return pt[0].toFixed(2) + "," + pt[1].toFixed(2); }).join(" ");
+      parts.push('<polygon points="' + sil + '" fill="#eafaf2" fill-opacity="0.45" stroke="#0a9a63" stroke-width="' + lw + '" stroke-dasharray="' + (lw * 4) + ' ' + (lw * 3) + '"/>');
+    }
+
+    var f = face(W, L, H, 0, 0);
+    function P(pt) { return pt[0] + "," + pt[1]; }
+    // top
+    parts.push('<polygon points="' + P(f.A) + ' ' + P(f.B) + ' ' + P(f.F) + ' ' + P(f.E) + '" fill="#e6effd" stroke="#7ea2dd" stroke-width="' + lw + '"/>');
+    // right side
+    parts.push('<polygon points="' + P(f.B) + ' ' + P(f.C) + ' ' + P(f.G) + ' ' + P(f.F) + '" fill="#d7e5fb" stroke="#7ea2dd" stroke-width="' + lw + '"/>');
+    // front
+    parts.push('<polygon points="' + P(f.A) + ' ' + P(f.B) + ' ' + P(f.C) + ' ' + P(f.D) + '" fill="#ffffff" stroke="#10264d" stroke-width="' + (lw * 1.3) + '"/>');
+
+    var font = 'font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif"';
+    // 가로 (bottom)
+    parts.push('<text x="' + (W / 2) + '" y="' + (H + fs * 1.5) + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#10264d" ' + font + '>가로 ' + num(W) + 'cm</text>');
+    // 높이 (right)
+    parts.push('<text x="' + (W + vx + fs * 0.35) + '" y="' + (H / 2 + vy + fs * 0.35) + '" text-anchor="start" font-size="' + fs + '" font-weight="800" fill="#10264d" ' + font + '>높이 ' + num(H) + 'cm</text>');
+    // 세로 (depth edge)
+    parts.push('<text x="' + (vx / 2 - fs * 0.5) + '" y="' + (vy / 2 - fs * 0.35) + '" text-anchor="end" font-size="' + fs + '" font-weight="700" fill="#2f6fd0" ' + font + '>세로 ' + num(L) + 'cm</text>');
+    // top summary
+    parts.push('<text x="' + (W / 2 + vx / 2) + '" y="' + (vy - fs * 0.55) + '" text-anchor="middle" font-size="' + (fs * 0.82) + '" font-weight="700" fill="#4a5a72" ' + font + '>' + num(W) + ' × ' + num(L) + ' × ' + num(H) + ' cm · 합 ' + num(W + L + H) + 'cm</text>');
+
+    svg.innerHTML = parts.join("");
+    svg.setAttribute("aria-label", "박스 " + num(W) + "×" + num(L) + "×" + num(H) + "cm 미리보기");
+  }
+
+  function buildWarns(s, sum, vol5000, charge5000, p) {
+    var out = [];
+    var tr = getTier(sum, s.wt);
+    var maxSide = Math.max(s.W, s.L, s.H);
+    if (tr.over) out.push(["red", "초과·이형화물 주의 — 세 변 합 " + num(sum) + "cm · 실무게 " + kg(s.wt) + "kg은 일반 소형 택배 참고 구간(≤160cm·20kg)을 넘어요. 택배사 추가요금·별도 화물 견적 대상일 수 있어요."]);
+    if (maxSide > 100) out.push(["amber", "한 변이 " + num(maxSide) + "cm로 100cm를 넘어요. 우체국 소포는 한 변 100cm 이내만 접수하고, 다른 택배사도 장척 추가요금이 붙을 수 있어요."]);
+    if (vol5000 > s.wt + 1e-9) {
+      out.push(["amber", "부피무게(÷5000) " + kg(vol5000) + "kg이 실무게 " + kg(s.wt) + "kg보다 커요. " + (s.mode === "overseas" ? "과금무게는 " + kg(charge5000) + "kg 기준이에요." : "해외·특송으로 보내면 과금무게가 " + kg(charge5000) + "kg 기준이 되고, 국내는 보통 실무게 기준이에요.")]);
+    } else {
+      out.push(["ok", "실무게 " + kg(s.wt) + "kg이 부피무게(÷5000) " + kg(vol5000) + "kg보다 커서 과금무게는 실무게 기준이에요."]);
+    }
+    if (s.mode === "domestic") out.push(["info", "국내 택배는 보통 실무게 기준이에요. 규격 구간은 일반 참고 예시라 택배사·계약별로 다르니 접수 전 요금표를 확인하세요. (예: 우체국 소포 소형 80cm·5kg / 중형 100cm·10kg / 대형 120cm·20kg / 극대형 160cm·30kg)"]);
+    else out.push(["info", "해외·특송은 실무게와 부피무게 중 큰 값을 과금해요. ÷5000은 DHL·FedEx·UPS 표준, ÷6000은 항공화물·일부 배대지 기준이에요."]);
+    if (p === 0) out.push(["info", "완충 여유가 0cm예요. 흔들림·파손 방지를 위해 각 변 +2cm(또는 +4cm) 박스를 권장해요."]);
+    return out;
+  }
+
+  var lastMemo = "";
+  function update() {
+    var s = readState();
+    var valid = isFinite(s.W) && isFinite(s.L) && isFinite(s.H) && isFinite(s.wt);
+
+    $("modePill").textContent = s.mode === "overseas" ? "해외·특송" : "국내 택배";
+    $("modePill").setAttribute("data-mode", s.mode);
+
+    if (!valid) {
+      ["oSum", "oTier", "oWeight", "oVol5000", "oVol6000", "oCharge", "oPadded", "oTotal"].forEach(function (id) { $(id).textContent = "—"; });
+      $("oSumSub").textContent = "가로·세로·높이·실무게를 입력하세요";
+      $("oTierSub").textContent = "일반 참고 구간 · 택배사별 상이";
+      $("oWeightSub").textContent = "—"; $("oChargeSub").textContent = "—"; $("oPaddedSub").textContent = "—"; $("oTotalSub").textContent = "—";
+      $("warns").innerHTML = '<div class="warn w-red">가로(W)·세로(L)·높이(H)와 실무게(kg)에 0보다 큰 숫자를 넣어 주세요.</div>';
+      $("memoPreview").textContent = "";
+      $("preview").innerHTML = "";
+      lastMemo = "";
+      window.__lastMemo = "";
+      return;
+    }
+
+    var sum = s.W + s.L + s.H;
+    var volume = s.W * s.L * s.H;
+    var vol5000 = volume / 5000;
+    var vol6000 = volume / 6000;
+    var charge5000 = Math.max(s.wt, vol5000);
+    var charge6000 = Math.max(s.wt, vol6000);
+    var tr = getTier(sum, s.wt);
+    var paddedW = s.W + s.pad, paddedL = s.L + s.pad, paddedH = s.H + s.pad;
+    var paddedSum = sum + s.pad * 3;
+    var totalWt = s.wt * s.qty;
+    var totalCharge = charge5000 * s.qty;
+
+    $("oSum").textContent = num(sum) + " cm";
+    $("oSumSub").textContent = num(s.W) + " + " + num(s.L) + " + " + num(s.H) + " cm";
+    $("oTier").textContent = tr.over ? "초과·이형 주의" : tr.tier.name;
+    $("oTierSub").textContent = tr.over ? "세 변 합 160cm·20kg 초과 — 추가요금·별도 견적 대상" : tr.tier.note + " (일반 참고 · 택배사별 상이)";
+    $("oWeight").textContent = kg(s.wt) + " kg";
+    $("oWeightSub").textContent = "수량 " + s.qty + "개 총 " + kg(totalWt) + " kg";
+    $("oVol5000").textContent = kg(vol5000) + " kg";
+    $("oVol6000").textContent = kg(vol6000) + " kg";
+    $("oCharge").textContent = kg(charge5000) + " kg";
+    $("oChargeSub").textContent = s.mode === "overseas"
+      ? "max(실무게, 부피무게 ÷5000) · ÷6000 기준 " + kg(charge6000) + " kg"
+      : "국내는 보통 실무게 기준 · 참고값 (÷6000 기준 " + kg(charge6000) + " kg)";
+    $("oPadded").textContent = num(paddedW) + " × " + num(paddedL) + " × " + num(paddedH) + " cm";
+    $("oPaddedSub").textContent = s.pad > 0
+      ? "완충 +" + s.pad + "cm (각 변) · 합 " + num(paddedSum) + "cm"
+      : "완충 여유 없음 — 위 토글에서 +2cm / +4cm를 골라 보세요";
+    $("oTotal").textContent = "총 실무게 " + kg(totalWt) + " kg · 총 과금무게 " + kg(totalCharge) + " kg";
+    $("oTotalSub").textContent = "수량 " + s.qty + "개 · 과금무게 ÷5000 기준";
+
+    $("row-tier").classList.toggle("hi", s.mode !== "overseas");
+    $("row-charge").classList.toggle("hi", s.mode === "overseas");
+
+    drawPreview(s);
+    var ws = buildWarns(s, sum, vol5000, charge5000, s.pad);
+    var html = "";
+    for (var k = 0; k < ws.length; k++) html += '<div class="warn w-' + ws[k][0] + '">' + ws[k][1] + "</div>";
+    $("warns").innerHTML = html;
+
+    var lines = [
+      "[택배 규격 메모] " + (s.mode === "overseas" ? "해외·특송" : "국내 택배") + " · " + presetName(),
+      "박스 " + num(s.W) + "×" + num(s.L) + "×" + num(s.H) + "cm (합 " + num(sum) + "cm) / 실무게 " + kg(s.wt) + "kg / 부피무게(÷5000) " + kg(vol5000) + "kg → 과금무게 " + kg(charge5000) + "kg",
+      "· 국내 구간(일반 참고): " + (tr.over ? "초과·이형화물 주의 (160cm·20kg 초과)" : tr.tier.name + " (" + tr.tier.note + ")"),
+      "· 부피무게 ÷6000: " + kg(vol6000) + "kg → 과금무게 " + kg(charge6000) + "kg",
+      s.pad > 0
+        ? "· 완충 +" + s.pad + "cm 권장 박스: " + num(paddedW) + "×" + num(paddedL) + "×" + num(paddedH) + "cm (합 " + num(paddedSum) + "cm)"
+        : "· 완충 여유 0cm (완충재 포함 권장 박스 미적용)",
+      "· 수량 " + s.qty + "개 합계: 총 실무게 " + kg(totalWt) + "kg · 총 과금무게(÷5000) " + kg(totalCharge) + "kg"
+    ];
+    lastMemo = lines.join("\n");
+    $("memoPreview").textContent = lastMemo;
+    window.__lastMemo = lastMemo;
+    window.__calcState = { W: s.W, L: s.L, H: s.H, wt: s.wt, qty: s.qty, pad: s.pad, mode: s.mode, sum: sum, vol5000: vol5000, vol6000: vol6000, charge5000: charge5000, charge6000: charge6000, tier: tr.over ? null : tr.tier.id };
+  }
+
+  var toastTimer = null;
+  function toast(msg, isErr) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.toggle("err", !!isErr);
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function doCopy() {
+    if (!lastMemo) { toast("먼저 박스 치수와 실무게를 입력해 주세요.", true); return; }
+    var text = lastMemo;
+    function done() { toast("복사했어요 ✓ 택배 규격 메모가 클립보드에 담겼어요"); }
+    function fail() {
+      if (fallbackCopy(text)) done();
+      else toast("복사가 안 됐어요 — '규격 메모 미리보기'에서 직접 선택해 복사해 주세요.", true);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else fail();
+  }
+
+  function init() {
+    if (/[?&]embed=1/.test(location.search)) document.body.classList.add("embed");
+    buildPresets();
+    ["inW", "inL", "inH"].forEach(function (id) {
+      $(id).addEventListener("input", function () { state.preset = "custom"; markPreset(); update(); });
+    });
+    ["inWt", "inQty"].forEach(function (id) { $(id).addEventListener("input", update); });
+    document.querySelectorAll("#modeGroup [data-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.mode = b.getAttribute("data-mode");
+        document.querySelectorAll("#modeGroup [data-mode]").forEach(function (x) { x.classList.toggle("active", x === b); });
+        update();
+      });
+    });
+    document.querySelectorAll("#padGroup [data-pad]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.pad = Number(b.getAttribute("data-pad"));
+        document.querySelectorAll("#padGroup [data-pad]").forEach(function (x) { x.classList.toggle("active", x === b); });
+        update();
+      });
+    });
+    $("copyBtn").addEventListener("click", doCopy);
+    applyPreset("post2");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function showToast(msg, isErr) {
+    var t = document.getElementById("toast"); if (!t) return;
+    t.textContent = msg; t.classList.toggle("err", !!isErr); t.classList.add("show");
+    clearTimeout(window.__embedToastTimer);
+    window.__embedToastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target; var btn = (el && el.closest) ? el.closest("[data-copy-target]") : null;
+    if (!btn) return;
+    var code = document.getElementById(btn.getAttribute("data-copy-target"));
+    if (!code) return;
+    var text = code.textContent.trim();
+    function done() { showToast("임베드 코드를 복사했어요 ✓"); }
+    function fail() { showToast("복사가 안 됐어요 — 코드를 직접 선택해 복사해 주세요.", true); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) done(); else fail(); });
+    } else if (fallbackCopy(text)) done(); else fail();
+  });
+})();
+</script>
+</body>
+</html>
