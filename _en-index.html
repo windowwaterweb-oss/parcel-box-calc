@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIM Weight Calculator — Volumetric Shipping & Box Size (Free)</title>
+<meta name="description" content="Free DIM weight calculator for e-commerce and Amazon FBA sellers: enter box size in cm or inches and actual weight in kg or lb to get volumetric weight for ÷5000, ÷6000 and ÷139, billable weight = max(actual, DIM), global box presets, void-fill box recommendation, a live SVG box preview and a copy-ready shipping spec memo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://windowwaterweb-oss.github.io/parcel-box-calc/en/">
+<link rel="alternate" hreflang="ko" href="https://windowwaterweb-oss.github.io/parcel-box-calc/">
+<link rel="alternate" hreflang="en" href="https://windowwaterweb-oss.github.io/parcel-box-calc/en/">
+<link rel="alternate" hreflang="x-default" href="https://windowwaterweb-oss.github.io/parcel-box-calc/">
+<meta name="theme-color" content="#0b1b3a">
+<meta property="og:site_name" content="WindowWaterWeb Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://windowwaterweb-oss.github.io/parcel-box-calc/en/">
+<meta property="og:title" content="DIM Weight Calculator — Volumetric Shipping & Box Size (Free)">
+<meta property="og:description" content="Box size + actual weight → DIM weight (÷5000 · ÷6000 · ÷139), billable weight, box presets, void-fill box and a copy-ready shipping memo. cm/in · kg/lb. Free, no signup.">
+<meta property="og:image" content="https://windowwaterweb-oss.github.io/parcel-box-calc/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DIM Weight Calculator — Volumetric Shipping & Box Size (Free)">
+<meta name="twitter:description" content="Box size + actual weight → DIM weight (÷5000 · ÷6000 · ÷139), billable weight, box presets, void-fill box and a copy-ready shipping memo. cm/in · kg/lb. Free, no signup.">
+<meta name="twitter:image" content="https://windowwaterweb-oss.github.io/parcel-box-calc/og-en.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1b3a'/%3E%3Ctext x='32' y='43' font-size='22' text-anchor='middle' fill='%235ef2b0' font-family='sans-serif' font-weight='700'%3EDIM%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"DIM Weight Calculator — Volumetric Shipping & Box Size (Free)","url":"https://windowwaterweb-oss.github.io/parcel-box-calc/en/","description":"Free DIM weight calculator for e-commerce and Amazon FBA sellers: enter box size in cm or inches and actual weight in kg or lb to get volumetric weight for ÷5000, ÷6000 and ÷139, billable weight = max(actual, DIM), global box presets, void-fill box recommendation, a live SVG box preview and a copy-ready shipping spec memo.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"WindowWaterWeb Tools","url":"https://windowwaterweb-oss.github.io/parcel-box-calc/"},"about":{"@type":"SoftwareApplication","name":"DIM Weight Calculator — Volumetric Shipping & Box Size","url":"https://windowwaterweb-oss.github.io/parcel-box-calc/en/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate DIM (volumetric) weight?","acceptedAnswer":{"@type":"Answer","text":"DIM weight = box volume ÷ the carrier's divisor, and carriers bill the greater of actual weight and DIM weight. Metric express (DHL, FedEx, UPS): length × width × height in cm ÷ 5000 = kg. Air cargo and many freight forwarders use cm³ ÷ 6000 = kg. US domestic retail rates (FedEx, UPS, DHL) use cubic inches ÷ 139 = lb. Example: a 12 × 9 × 6 in box is 648 in³ → 648 ÷ 139 = 4.66 lb."}},{"@type":"Question","name":"What is billable weight?","acceptedAnswer":{"@type":"Answer","text":"Billable weight is the greater of the actual weight and the DIM (volumetric) weight. If a box weighs 2 lb but its DIM weight is 4.66 lb, the carrier bills 4.66 lb. Carriers usually round up to the next 0.5 kg or 1 lb, so leave a small margin when comparing rates."}},{"@type":"Question","name":"Which divisor should I use — 5000, 6000 or 139?","acceptedAnswer":{"@type":"Answer","text":"Use ÷5000 when your dimensions are in cm and your carrier quotes metric express rates (DHL, FedEx, UPS). Use ÷6000 for air freight and freight forwarders on the 1:6000 standard — the same box comes out about 17% lighter than ÷5000 (30 × 20 × 15 cm = 9,000 cm³ → 1.8 kg vs 1.5 kg). Use ÷139 when your dimensions are in inches and your carrier quotes US domestic retail rates (in³ ÷ 139 = lb). Always confirm the divisor on your carrier's rate sheet or contract."}},{"@type":"Question","name":"How do I reduce DIM weight?","acceptedAnswer":{"@type":"Answer","text":"Size the box down to the product, fill empty space with paper or air pillows, and avoid boxes far larger than the cushioning you need. Watch length + girth: above 130 in (length + 2 × (width + height)) FedEx and UPS apply oversize or unauthorized charges, and a single side over 48 in can add handling fees. Example: repacking a 12 × 9 × 6 in box into 10 × 8 × 5 in cuts DIM weight at ÷139 from 4.66 lb to 2.88 lb."}},{"@type":"Question","name":"What box sizes are in the presets?","acceptedAnswer":{"@type":"Answer","text":"Small parcel 30 × 20 × 15 cm (11.8 × 7.9 × 5.9 in), Medium parcel 40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in), Large parcel 50 × 40 × 30 cm (19.7 × 15.7 × 11.8 in), Shoebox 33 × 20 × 12 cm (13 × 7.9 × 4.7 in), Apparel mailer 35 × 25 × 5 cm (13.8 × 9.8 × 2 in), plus 12 × 9 × 6 in (30.48 × 22.86 × 15.24 cm), 18 × 14 × 12 in (45.72 × 35.56 × 30.48 cm) and 20 × 16 × 14 in (50.8 × 40.64 × 35.56 cm). Or type any custom size."}}]}
+</script>
+<style>
+  :root { --navy:#0b1b3a; --navy2:#123263; --mint:#5ef2b0; --mint-dark:#0e8f60; --ink:#17223a; --muted:#5c6b84; --line:#dfe7f3; --bg:#f4f7fc; --amber:#b36b00; --red:#a32a15; --blue:#2f6fd0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; color: var(--ink); background: #fff; line-height: 1.55; word-break: normal; }
+  a { color: #113a7c; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0d4360 100%); color: #fff; padding: 30px 0 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { display: inline-block; font-size: 12.5px; color: #cfe0ff; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); border-radius: 99px; padding: 5px 13px; }
+  .langswitch { display: inline-block; font-size: 12.5px; color: #cfe0ff; text-decoration: none; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); border-radius: 99px; padding: 5px 12px; font-weight: 700; }
+  .langswitch:hover { background: rgba(255,255,255,.16); }
+  h1 { margin-top: 14px; font-size: clamp(24px, 5.2vw, 40px); line-height: 1.18; letter-spacing: -.8px; }
+  h1 em { font-style: normal; color: var(--mint); }
+  .sub { margin-top: 12px; font-size: clamp(14.5px, 1.8vw, 17px); color: #c9d8f2; max-width: 740px; }
+  .hero-notes { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 12.5px; color: #0b1b3a; background: var(--mint); border-radius: 99px; padding: 5px 11px; font-weight: 700; }
+  main { padding: 20px 0 56px; background: var(--bg); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; margin-top: 16px; box-shadow: 0 4px 18px rgba(16,38,77,.05); }
+  .card h2 { font-size: 19px; letter-spacing: -.4px; color: #10264d; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: #10264d; color: var(--mint); font-size: 14px; font-weight: 800; flex: none; }
+  .card .lead { margin-top: 4px; color: var(--muted); font-size: 13.5px; }
+  .step { margin-top: 18px; }
+  .step:first-of-type { margin-top: 4px; }
+  .step-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .step-title b { font-size: 15.5px; color: #10264d; }
+  .step-title span { font-size: 12.5px; color: var(--muted); }
+
+  .presets { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 760px) { .presets { grid-template-columns: repeat(2, 1fr); } }
+  .preset { border: 1.5px solid #cbd7ea; background: #fbfcff; border-radius: 12px; padding: 9px 10px; cursor: pointer; text-align: left; color: #1b2c49; font-family: inherit; transition: border-color .12s, background .12s; }
+  .preset:hover { border-color: #7ea2dd; }
+  .preset .pn { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.2px; }
+  .preset .ps { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .preset.active { border-color: var(--mint-dark); background: #e9fbf2; box-shadow: inset 0 0 0 1px var(--mint-dark); }
+  .preset.active .pn { color: #0b6e4a; }
+
+  .inputs { margin-top: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 760px) { .inputs { grid-template-columns: repeat(2, 1fr); } .inputs .f-wide { grid-column: span 2; } }
+  label.f { display: block; font-size: 12.5px; color: #2c3b56; font-weight: 700; }
+  label.f span { display: block; font-weight: 400; color: #7a89a1; font-size: 11px; margin-bottom: 2px; }
+  label.f span.u-dim, label.f span.u-wt { display: inline; margin: 0; font-size: inherit; color: inherit; font-weight: inherit; }
+  input[type=number] { width: 100%; margin-top: 4px; padding: 10px 10px; font-size: 17px; border: 1.5px solid #cbd7ea; border-radius: 10px; background: #fbfcff; color: #10264d; font-weight: 700; font-family: inherit; }
+  input[type=number]:focus { outline: none; border-color: var(--mint-dark); background: #fff; }
+
+  .toggles { margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .togglegroup { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tlab { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-right: 2px; }
+  .tbtn { border: 1.4px solid #cbd7ea; background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; color: #2c3b56; cursor: pointer; font-family: inherit; }
+  .tbtn.active { background: #10264d; color: var(--mint); border-color: #10264d; }
+
+  .stage { margin-top: 16px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+  .preview { border: 1px solid var(--line); border-radius: 14px; background: #f8fafe; padding: 8px; }
+  .preview svg { display: block; width: 100%; height: clamp(190px, 32vh, 310px); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: #4a5a72; padding: 4px 4px 2px; }
+  .lg { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 18px; height: 0; border-top: 2.5px solid; display: inline-block; }
+  .sw.dash { border-top-style: dashed; }
+  .sw.navy { border-color: #10264d; } .sw.green { border-color: #0a9a63; }
+
+  .result { background: linear-gradient(150deg, #10264d, #173f7a); border-radius: 16px; padding: 14px 16px 12px; color: #fff; }
+  .result .rhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 6px; }
+  .result .rhead b { font-size: 13px; color: #cfe0ff; font-weight: 700; }
+  .modepill { display: inline-block; font-size: 11.5px; font-weight: 800; color: #0b1b3a; background: var(--mint); border-radius: 99px; padding: 3px 10px; }
+  .result .rrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 9px; margin: 0 -8px; }
+  .result .rrow:last-of-type { border-bottom: none; }
+  .result .rrow.sel { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); margin: 4px -8px; }
+  .result .rrow.hi { background: rgba(94,242,176,.15); border: 1px solid rgba(94,242,176,.42); margin: 4px -8px; }
+  .result .rlab { font-size: 12.5px; color: #c9d8f2; }
+  .result .rlab small { display: block; font-size: 11px; color: #9fb6da; }
+  .result .rval { text-align: right; flex: none; max-width: 62%; }
+  .result .rval b { display: block; font-size: 17px; color: #fff; letter-spacing: -.2px; white-space: nowrap; }
+  .result .rval b.big { font-size: 23px; color: var(--mint); font-weight: 800; }
+  .result .rval b#oTotal { white-space: normal; font-size: 14px; line-height: 1.35; }
+  .result .rval span { display: block; font-size: 11.5px; color: #9fb6da; margin-top: 1px; line-height: 1.4; }
+  .result .fine { margin-top: 8px; font-size: 11.5px; color: #9fb6da; line-height: 1.5; }
+
+  .warns { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .warn { border-radius: 11px; padding: 9px 12px; font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .warn.w-ok { background: #dff8ea; color: #0b6e4a; }
+  .warn.w-amber { background: #fff4d9; color: var(--amber); }
+  .warn.w-red { background: #ffe4de; color: var(--red); }
+  .warn.w-info { background: #eaf2ff; color: #24406e; font-weight: 600; }
+
+  .copybar { margin-top: 14px; display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .copybtn { flex: 1 1 260px; border: 0; background: var(--mint); color: #0b1b3a; font-family: inherit; font-weight: 800; font-size: 16px; border-radius: 13px; padding: 14px 16px; cursor: pointer; border: 1.5px solid var(--mint-dark); }
+  .copybtn:hover { filter: brightness(0.97); }
+  .copybtn:active { transform: translateY(1px); }
+  details.memo { flex: 1 1 220px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcff; padding: 0 12px; }
+  details.memo summary { cursor: pointer; padding: 13px 0; font-size: 13px; font-weight: 700; color: #2c3b56; }
+  details.memo pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; color: #26354f; padding: 0 0 12px; margin: 0; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: #10264d; color: #fff; border-radius: 99px; padding: 11px 18px; font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(11,27,58,.28); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 60; max-width: calc(100vw - 32px); text-align: center; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.err { background: var(--red); }
+
+  .embed-code { margin-top: 8px; display: block; width: 100%; background: #0f1f3d; color: #cfe0ff; border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .embedbox { margin-top: 12px; border: 1px solid #e3ebf6; border-radius: 12px; background: #fbfdff; padding: 10px 12px; }
+  .embedhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .embedhead b { font-size: 13px; color: #10264d; }
+  .embedcopy { border: 1.5px solid var(--mint-dark); background: var(--mint); color: #0b1b3a; font-weight: 800; font-size: 12.5px; border-radius: 99px; padding: 7px 13px; cursor: pointer; font-family: inherit; }
+  .embedcopy:hover { filter: brightness(.97); }
+  details.morembed { margin-top: 10px; }
+  details.morembed summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: #2c3b56; }
+
+  .faq-item { border-top: 1px solid #e6edf7; padding: 12px 0; }
+  .faq-item:first-of-type { border-top: 0; margin-top: 4px; }
+  .faq-item h3 { font-size: 15px; color: #10264d; letter-spacing: -.2px; }
+  .faq-item h3:before { content: "Q. "; color: var(--mint-dark); }
+  .faq-item p { margin-top: 5px; font-size: 13.5px; color: #3b4a63; line-height: 1.62; }
+  .tips { margin-top: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 640px) { .tips { grid-template-columns: 1fr; } }
+  .tip { background: #f7f9fd; border: 1px solid #e3ebf6; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #33425c; line-height: 1.5; }
+  .tip b { color: #10264d; }
+  footer { background: #0b1b3a; color: #9fb6da; padding: 22px 0 32px; font-size: 12.5px; line-height: 1.7; }
+  footer b { color: #fff; }
+  footer a { color: #cfe0ff; }
+  #powered { display: none; text-align: center; padding: 10px 0 4px; font-size: 11.5px; color: #7a89a1; }
+  #powered a { color: #33425c; font-weight: 700; }
+  body.embed header.hero, body.embed footer, body.embed #faq, body.embed #embed, body.embed #spec, body.embed #tips, body.embed #note { display: none; }
+  body.embed #powered { display: block; }
+  body.embed main { padding-top: 10px; }
+  body.embed .card { margin-top: 0; }
+
+  .tablewrap { overflow-x: auto; margin-top: 10px; }
+  table.spec { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.spec th, table.spec td { border-bottom: 1px solid #e6edf7; padding: 8px 8px; text-align: left; vertical-align: top; line-height: 1.5; overflow-wrap: anywhere; }
+  table.spec th { background: #f4f8ff; color: #10264d; font-weight: 800; white-space: nowrap; }
+  table.spec thead th { background: #10264d; color: #fff; }
+  table.spec td b { color: #10264d; }
+  table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: 0; }
+  @media (max-width: 640px) { table.spec { min-width: 620px; } }
+  .spec-title { margin-top: 16px; font-size: 15px; color: #10264d; letter-spacing: -.2px; }
+  .spec-title:first-of-type { margin-top: 8px; }
+  .mininote { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  .footlinks a { margin-right: 10px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="badge">Free shipping tool · No signup · Runs in your browser</span>
+      <a class="langswitch" href="../">한국어판 →</a>
+    </div>
+    <h1>DIM Weight &amp; <em>Box Size</em> Calculator</h1>
+    <p class="sub">Enter your box size and actual weight to get DIM (volumetric) weight for ÷5000, ÷6000 and ÷139, the billable weight (the greater of actual and DIM), a void-fill box recommendation and a copy-ready shipping spec memo. Nothing you type leaves this browser.</p>
+    <div class="hero-notes">
+      <span class="pill">cm / in toggle</span>
+      <span class="pill">kg / lb toggle</span>
+      <span class="pill">÷5000 · ÷6000 · ÷139</span>
+      <span class="pill">8 box presets</span>
+      <span class="pill">Copy shipping memo</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" id="calc">
+      <h2><span class="num">1</span> DIM weight &amp; box size calculator</h2>
+      <p class="lead">Pick a box preset or type your own dimensions. Everything below — results, preview and memo — updates instantly.</p>
+
+      <div class="step">
+        <div class="step-title"><b>Box presets</b><span>8 common parcel sizes · click to fill</span></div>
+        <div class="presets" id="presets" role="group" aria-label="Box presets"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-title"><b>Box dimensions, weight &amp; quantity</b><span id="unitNote">Units: inches · lb · editing a size switches to Custom</span></div>
+        <div class="toggles">
+          <div class="togglegroup" id="unitGroup" role="group" aria-label="Dimension unit">
+            <span class="tlab">Dimensions</span>
+            <button type="button" class="tbtn" data-unit="cm">Centimetres (cm)</button>
+            <button type="button" class="tbtn active" data-unit="in">Inches (in)</button>
+          </div>
+          <div class="togglegroup" id="wunitGroup" role="group" aria-label="Weight unit">
+            <span class="tlab">Weight</span>
+            <button type="button" class="tbtn" data-wunit="kg">Kilograms (kg)</button>
+            <button type="button" class="tbtn active" data-wunit="lb">Pounds (lb)</button>
+          </div>
+        </div>
+        <div class="inputs">
+          <div class="field"><label class="f" for="inW"><span>Width</span>W (<span class="u-dim">in</span>)</label><input id="inW" type="number" inputmode="decimal" min="0.01" step="0.1" value="12" aria-label="Width"></div>
+          <div class="field"><label class="f" for="inL"><span>Length</span>L (<span class="u-dim">in</span>)</label><input id="inL" type="number" inputmode="decimal" min="0.01" step="0.1" value="9" aria-label="Length"></div>
+          <div class="field"><label class="f" for="inH"><span>Height</span>H (<span class="u-dim">in</span>)</label><input id="inH" type="number" inputmode="decimal" min="0.01" step="0.1" value="6" aria-label="Height"></div>
+          <div class="field"><label class="f" for="inWt"><span>Per box</span>Actual weight (<span class="u-wt">lb</span>)</label><input id="inWt" type="number" inputmode="decimal" min="0.01" step="0.1" value="2" aria-label="Actual weight"></div>
+          <div class="field f-wide"><label class="f" for="inQty"><span>Same-size boxes</span>Quantity</label><input id="inQty" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantity"></div>
+        </div>
+        <div class="toggles">
+          <div class="togglegroup" id="divGroup" role="group" aria-label="DIM divisor">
+            <span class="tlab">DIM divisor</span>
+            <button type="button" class="tbtn" data-div="5000" title="DHL · FedEx · UPS metric express: cm³ ÷ 5000 = kg">÷5000 · metric express</button>
+            <button type="button" class="tbtn" data-div="6000" title="Air cargo & forwarders: cm³ ÷ 6000 = kg">÷6000 · air cargo</button>
+            <button type="button" class="tbtn active" data-div="139" title="US domestic retail: in³ ÷ 139 = lb">÷139 · US retail</button>
+          </div>
+          <div class="togglegroup" id="padGroup" role="group" aria-label="Void fill allowance">
+            <span class="tlab">Void fill (each side)</span>
+            <button type="button" class="tbtn" data-pad="0">None</button>
+            <button type="button" class="tbtn active" data-pad="1">+0.5 in</button>
+            <button type="button" class="tbtn" data-pad="2">+1 in</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="preview">
+          <svg id="preview" role="img" aria-label="Box size preview" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            <span class="lg"><span class="sw navy"></span>Box dimensions you entered</span>
+            <span class="lg"><span class="sw green dash"></span>Box with void fill (recommended)</span>
+          </div>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <div class="rhead"><b>Result</b><span class="modepill" id="modePill">÷139 · US retail</span></div>
+          <div class="rrow" id="row-sum">
+            <div class="rlab">Box size (L + W + H)<small id="oSumSub">—</small></div>
+            <div class="rval"><b class="big" id="oSum">—</b></div>
+          </div>
+          <div class="rrow" id="row-vol">
+            <div class="rlab">Volume<small id="oVolSub">—</small></div>
+            <div class="rval"><b id="oVol">—</b></div>
+          </div>
+          <div class="rrow" id="row-weight">
+            <div class="rlab">Actual weight (per box)<small id="oWeightSub">—</small></div>
+            <div class="rval"><b id="oWeight">—</b></div>
+          </div>
+          <div class="rrow" id="row-dim5000">
+            <div class="rlab">DIM weight ÷5000<small>DHL · FedEx · UPS metric — cm³ ÷ 5000 = kg</small></div>
+            <div class="rval"><b id="oDim5000">—</b></div>
+          </div>
+          <div class="rrow" id="row-dim6000">
+            <div class="rlab">DIM weight ÷6000<small>Air cargo &amp; forwarders — cm³ ÷ 6000 = kg</small></div>
+            <div class="rval"><b id="oDim6000">—</b></div>
+          </div>
+          <div class="rrow" id="row-dim139">
+            <div class="rlab">DIM weight ÷139<small>US domestic retail — in³ ÷ 139 = lb</small></div>
+            <div class="rval"><b id="oDim139">—</b></div>
+          </div>
+          <div class="rrow hi" id="row-charge">
+            <div class="rlab">Billable weight (per box)<small id="oChargeSub">max(actual, DIM)</small></div>
+            <div class="rval"><b class="big" id="oCharge">—</b></div>
+          </div>
+          <div class="rrow" id="row-padded">
+            <div class="rlab">Box with void fill<small id="oPaddedSub">—</small></div>
+            <div class="rval"><b id="oPadded">—</b></div>
+          </div>
+          <div class="rrow" id="row-total">
+            <div class="rlab">Quantity total<small id="oTotalSub">—</small></div>
+            <div class="rval"><b id="oTotal">—</b></div>
+          </div>
+          <div class="fine">※ Divisors and size limits are common industry reference values. Actual rates, rounding and surcharges vary by carrier, service and contract — confirm on your carrier's rate sheet before shipping.</div>
+        </div>
+      </div>
+
+      <div class="warns" id="warns" aria-live="polite"></div>
+
+      <div class="copybar">
+        <button class="copybtn" id="copyBtn" type="button">📋 Copy shipping spec memo</button>
+        <details class="memo">
+          <summary>Memo preview</summary>
+          <pre id="memoPreview"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="spec">
+      <h2><span class="num">2</span> DIM weight divisors &amp; common box sizes</h2>
+      <h3 class="spec-title">Which divisor does my carrier use?</h3>
+      <div class="tablewrap">
+        <table class="spec">
+          <thead><tr><th>Divisor</th><th>Formula</th><th>Unit</th><th>Typical use</th><th>12 × 9 × 6 in example</th></tr></thead>
+          <tbody>
+            <tr><th>÷5000</th><td>L × W × H (cm) ÷ 5000</td><td>kg</td><td>DHL · FedEx · UPS metric express</td><td>2.12 kg (4.68 lb)</td></tr>
+            <tr><th>÷6000</th><td>L × W × H (cm) ÷ 6000</td><td>kg</td><td>Air cargo · freight forwarders</td><td>1.77 kg (3.9 lb)</td></tr>
+            <tr><th>÷139</th><td>L × W × H (in) ÷ 139</td><td>lb</td><td>US domestic retail (FedEx · UPS · DHL)</td><td><b>4.66 lb</b> (2.11 kg)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mininote">※ Billable weight = the greater of actual weight and DIM weight. Carriers usually round up to the next 0.5 kg or 1 lb, and add additional-handling or oversize surcharges above set size limits. Confirm the divisor and rounding on your own carrier's rate sheet or contract.</p>
+
+      <h3 class="spec-title">Common box presets &amp; DIM estimates (before void fill)</h3>
+      <div class="tablewrap">
+        <table class="spec">
+          <thead><tr><th>Box</th><th>Size (cm)</th><th>Size (in)</th><th>L+W+H</th><th>÷5000</th><th>÷6000</th><th>÷139</th></tr></thead>
+          <tbody>
+          <tr><th>Small parcel</th><td>30 × 20 × 15 cm</td><td>11.81 × 7.87 × 5.91 in</td><td>65 cm</td><td>1.8 kg</td><td>1.5 kg</td><td><b>3.95 lb</b></td></tr>
+          <tr><th>Medium parcel</th><td>40 × 30 × 20 cm</td><td>15.75 × 11.81 × 7.87 in</td><td>90 cm</td><td>4.8 kg</td><td>4 kg</td><td><b>10.54 lb</b></td></tr>
+          <tr><th>Large parcel</th><td>50 × 40 × 30 cm</td><td>19.69 × 15.75 × 11.81 in</td><td>120 cm</td><td>12 kg</td><td>10 kg</td><td><b>26.34 lb</b></td></tr>
+          <tr><th>Shoebox</th><td>33 × 20 × 12 cm</td><td>12.99 × 7.87 × 4.72 in</td><td>65 cm</td><td>1.58 kg</td><td>1.32 kg</td><td><b>3.48 lb</b></td></tr>
+          <tr><th>Apparel mailer</th><td>35 × 25 × 5 cm</td><td>13.78 × 9.84 × 1.97 in</td><td>65 cm</td><td>0.88 kg</td><td>0.73 kg</td><td><b>1.92 lb</b></td></tr>
+          <tr><th>12 × 9 × 6 in</th><td>30.48 × 22.86 × 15.24 cm</td><td>12 × 9 × 6 in</td><td>68.58 cm</td><td>2.12 kg</td><td>1.77 kg</td><td><b>4.66 lb</b></td></tr>
+          <tr><th>18 × 14 × 12 in</th><td>45.72 × 35.56 × 30.48 cm</td><td>18 × 14 × 12 in</td><td>111.76 cm</td><td>9.91 kg</td><td>8.26 kg</td><td><b>21.76 lb</b></td></tr>
+          <tr><th>20 × 16 × 14 in</th><td>50.8 × 40.64 × 35.56 cm</td><td>20 × 16 × 14 in</td><td>127 cm</td><td>14.68 kg</td><td>12.24 kg</td><td><b>32.23 lb</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mininote">※ DIM weights are for one box, rounded to 0.01. Values are metric (÷5000, ÷6000 → kg) and US domestic (÷139 → lb). Always check your carrier's own table.</p>
+    </section>
+
+    <section class="card" id="embed">
+      <h2><span class="num">3</span> Embed this free calculator</h2>
+      <p class="lead">Paste this snippet into any blog, Notion page or website HTML block. The calculator loads in a compact frame — free, no signup, and inputs stay in the visitor's browser.</p>
+      <div class="embedbox">
+        <div class="embedhead"><b>English widget</b><button type="button" class="embedcopy" data-copy-target="embedCode">📋 Copy embed code</button></div>
+        <code class="embed-code" id="embedCode">&lt;iframe src=&quot;https://windowwaterweb-oss.github.io/parcel-box-calc/en/?embed=1&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:1px solid #dfe7f3;border-radius:14px;max-width:980px&quot; loading=&quot;lazy&quot; title=&quot;DIM Weight Calculator — Volumetric Shipping &amp; Box Size&quot;&gt;&lt;/iframe&gt;</code>
+      </div>
+      <details class="morembed">
+        <summary>Korean widget code (한국어 위젯)</summary>
+        <div class="embedbox">
+          <div class="embedhead"><b>Korean widget</b><button type="button" class="embedcopy" data-copy-target="embedCodeKo">📋 Copy embed code</button></div>
+          <code class="embed-code" id="embedCodeKo">&lt;iframe src=&quot;https://windowwaterweb-oss.github.io/parcel-box-calc/?embed=1&quot; width=&quot;100%&quot; height=&quot;760&quot; style=&quot;border:1px solid #dfe7f3;border-radius:14px;max-width:980px&quot; loading=&quot;lazy&quot; title=&quot;택배 부피무게·박스 규격 계산기&quot;&gt;&lt;/iframe&gt;</code>
+        </div>
+      </details>
+      <p class="mininote" style="margin-top:8px">?embed=1 hides the intro, tables, FAQ, embed box and footer so the calculator fills the frame, with a small “Powered by WindowWaterWeb” credit link at the bottom.</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2><span class="num">4</span> Frequently asked questions (FAQ)</h2>
+      <div class="faq-item">
+        <h3>How do I calculate DIM (volumetric) weight?</h3>
+        <p>DIM weight = box volume ÷ the carrier's divisor, and carriers bill the greater of actual weight and DIM weight. Metric express (DHL, FedEx, UPS): length × width × height in cm ÷ 5000 = kg. Air cargo and many freight forwarders use cm³ ÷ 6000 = kg. US domestic retail rates (FedEx, UPS, DHL) use cubic inches ÷ 139 = lb. Example: a 12 × 9 × 6 in box is 648 in³ → 648 ÷ 139 = 4.66 lb.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is billable weight?</h3>
+        <p>Billable weight is the greater of the actual weight and the DIM (volumetric) weight. If a box weighs 2 lb but its DIM weight is 4.66 lb, the carrier bills 4.66 lb. Carriers usually round up to the next 0.5 kg or 1 lb, so leave a small margin when comparing rates.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which divisor should I use — 5000, 6000 or 139?</h3>
+        <p>Use ÷5000 when your dimensions are in cm and your carrier quotes metric express rates (DHL, FedEx, UPS). Use ÷6000 for air freight and freight forwarders on the 1:6000 standard — the same box comes out about 17% lighter than ÷5000 (30 × 20 × 15 cm = 9,000 cm³ → 1.8 kg vs 1.5 kg). Use ÷139 when your dimensions are in inches and your carrier quotes US domestic retail rates (in³ ÷ 139 = lb). Always confirm the divisor on your carrier's rate sheet or contract.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I reduce DIM weight?</h3>
+        <p>Size the box down to the product, fill empty space with paper or air pillows, and avoid boxes far larger than the cushioning you need. Watch length + girth: above 130 in (length + 2 × (width + height)) FedEx and UPS apply oversize or unauthorized charges, and a single side over 48 in can add handling fees. Example: repacking a 12 × 9 × 6 in box into 10 × 8 × 5 in cuts DIM weight at ÷139 from 4.66 lb to 2.88 lb.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What box sizes are in the presets?</h3>
+        <p>Small parcel 30 × 20 × 15 cm (11.8 × 7.9 × 5.9 in), Medium parcel 40 × 30 × 20 cm (15.7 × 11.8 × 7.9 in), Large parcel 50 × 40 × 30 cm (19.7 × 15.7 × 11.8 in), Shoebox 33 × 20 × 12 cm (13 × 7.9 × 4.7 in), Apparel mailer 35 × 25 × 5 cm (13.8 × 9.8 × 2 in), plus 12 × 9 × 6 in (30.48 × 22.86 × 15.24 cm), 18 × 14 × 12 in (45.72 × 35.56 × 30.48 cm) and 20 × 16 × 14 in (50.8 × 40.64 × 35.56 cm). Or type any custom size.</p>
+      </div>
+    </section>
+
+    <section class="card" id="tips">
+      <h2><span class="num">5</span> 30-second packing tips before you ship</h2>
+      <div class="tips">
+        <div class="tip"><b>Size the box to the product.</b> Empty space raises DIM weight. Use the void-fill toggle to see the recommended box size.</div>
+        <div class="tip"><b>Know your divisor.</b> ÷5000 for metric express (cm³ → kg), ÷6000 for air cargo and forwarders, ÷139 for US domestic retail (in³ → lb).</div>
+        <div class="tip"><b>Check length + girth.</b> Above 130 in (L + 2 × (W + H)) FedEx/UPS apply oversize or unauthorized charges; a side over 48 in can add handling fees.</div>
+        <div class="tip"><b>Round up like your carrier.</b> Carriers bill in 0.5 kg or 1 lb steps — leave a margin so an in-between weight doesn't jump to the next tier.</div>
+        <div class="tip"><b>Copy the memo.</b> Use “Copy shipping spec memo” to paste dimensions, DIM weight and billable weight into a supplier or forwarder chat.</div>
+      </div>
+    </section>
+
+    <section class="card" id="note">
+      <h2>Korean edition &amp; more free tools</h2>
+      <p class="lead">Shipping from Korea, or need Korean parcel-size tiers — Korea Post boxes 1–5 (우체국 1~5호), the L+W+H tier guide and Korean shipping memos? Open the Korean edition.</p>
+      <p style="margin-top:10px"><a href="../"><b>택배 부피무게·박스 규격 계산기 (Korean edition) →</b></a></p>
+      <p class="mininote">More free web tools: <a href="https://windowwaterweb-oss.github.io/smartseler-tools/">Smart Store margin &amp; settlement calculator</a> · <a href="https://windowwaterweb-oss.github.io/print-dpi-calc/en/">Print DPI &amp; bleed calculator</a> · <a href="https://windowwaterweb-oss.github.io/yearend-tax-calc/">2026 year-end tax calculator</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>WindowWaterWeb Tools</b> · Free DIM weight, volumetric shipping &amp; box size calculator</p>
+    <p>This page is a reference calculator. DIM divisors, rounding, size limits and surcharges vary by carrier, service and contract — always confirm with your carrier's rate sheet before shipping. Your inputs are calculated in this browser only and are never sent to a server.</p>
+    <p class="footlinks"><b>More free tools:</b> <a href="../">Korean edition (택배 부피무게·박스 규격 계산기)</a> · <a href="https://windowwaterweb-oss.github.io/smartseler-tools/">Smart Store margin &amp; settlement calculator</a> · <a href="https://windowwaterweb-oss.github.io/print-dpi-calc/en/">Print DPI &amp; bleed calculator</a> · <a href="https://windowwaterweb-oss.github.io/yearend-tax-calc/">2026 year-end tax calculator</a></p>
+    <p><a href="https://windowwaterweb-oss.github.io/parcel-box-calc/en/">windowwaterweb-oss.github.io/parcel-box-calc/en</a> · © 2026 WindowWaterWeb</p>
+  </div>
+</footer>
+<div id="powered">Powered by <a href="https://windowwaterweb-oss.github.io/parcel-box-calc/" target="_blank" rel="noopener">WindowWaterWeb</a> · DIM Weight Calculator</div>
+<div id="toast" role="status" aria-live="assertive"></div>
+
+<script src="./calc.en.js"></script>
+</body>
+</html>
